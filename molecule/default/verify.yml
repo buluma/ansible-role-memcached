@@ -11,6 +11,6 @@
     - name: Assert memcached is active
       ansible.builtin.assert:
         that:
-          - "'memcached.service' in services"
-          - "services['memcached.service']['state'] == 'running'"
+          - "'memcached.service' in ansible_facts['services']"
+          - "ansible_facts['services']['memcached.service']['state'] == 'running'"
         quiet: true
